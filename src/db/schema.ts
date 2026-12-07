@@ -5,11 +5,9 @@ import {
   text,
   longtext,
   decimal,
-  integer,
   boolean,
   timestamp,
   json,
-  unique,
   type AnyMySqlColumn,
 } from "drizzle-orm/mysql-core";
 
@@ -42,7 +40,7 @@ export const categories = mysqlTable("categories", {
   // example:
   // Clubs -> null
   // Wydad -> parentId = Clubs ID
-  parentId: integer("parent_id").references(
+  parentId: int("parent_id").references(
     (): AnyMySqlColumn => categories.id,
     {
       onDelete: "set null",
@@ -51,7 +49,7 @@ export const categories = mysqlTable("categories", {
 
   isActive: boolean("is_active").default(true),
 
-  sortOrder: integer("sort_order").default(0),
+  sortOrder: int("sort_order").default(0),
 
   createdAt: timestamp("created_at").defaultNow(),
 });
@@ -81,7 +79,7 @@ export const products = mysqlTable("products", {
     scale: 2,
   }),
 
-  categoryId: integer("category_id").references(
+  categoryId: int("category_id").references(
     () => categories.id
   ),
 
@@ -105,11 +103,11 @@ export const products = mysqlTable("products", {
     >()
     ,
 
-  stock: integer("stock").default(0),
+  stock: int("stock").default(0),
 
   // Discount applied for each extra item after the first.
   // Example: 40 means qty 2 saves 40 DH, qty 3 saves 80 DH, etc.
-  quantityDiscount: integer("quantity_discount").default(0),
+  quantityDiscount: int("quantity_discount").default(0),
 
   sku: varchar("sku", {
     length: 100,
@@ -159,7 +157,7 @@ export const customers = mysqlTable("customers", {
 
   address: text("address"),
 
-  totalOrders: integer("total_orders").default(0),
+  totalOrders: int("total_orders").default(0),
 
   totalSpent: decimal("total_spent", {
     precision: 10,
@@ -180,7 +178,7 @@ export const orders = mysqlTable("orders", {
     .notNull()
     .unique(),
 
-  customerId: integer("customer_id").references(
+  customerId: int("customer_id").references(
     () => customers.id
   ),
 
@@ -272,9 +270,9 @@ export const coupons = mysqlTable("coupons", {
     scale: 2,
   }),
 
-  maxUses: integer("max_uses"),
+  maxUses: int("max_uses"),
 
-  usedCount: integer("used_count").default(0),
+  usedCount: int("used_count").default(0),
 
   startDate: timestamp("start_date"),
 
@@ -318,7 +316,7 @@ export const heroSlides = mysqlTable("hero_slides", {
 
   isActive: boolean("is_active").default(true),
 
-  order: integer("order").default(0),
+  order: int("order").default(0),
 
   createdAt: timestamp("created_at").defaultNow(),
 });
@@ -360,7 +358,7 @@ export const banners = mysqlTable("banners", {
 
   isActive: boolean("is_active").default(true),
 
-  order: integer("order").default(0),
+  order: int("order").default(0),
 
   createdAt: timestamp("created_at").defaultNow(),
 });
@@ -406,13 +404,13 @@ export const testimonials = mysqlTable("testimonials", {
     length: 255,
   }),
 
-  rating: integer("rating").default(5),
+  rating: int("rating").default(5),
 
   text: text("text").notNull(),
 
   isActive: boolean("is_active").default(true),
 
-  sortOrder: integer("sort_order").default(0),
+  sortOrder: int("sort_order").default(0),
 
   createdAt: timestamp("created_at").defaultNow(),
 });
@@ -438,7 +436,7 @@ export const uploadedFiles = mysqlTable("uploaded_files", {
     length: 500,
   }).notNull(),
 
-  size: integer("size"),
+  size: int("size"),
 
   createdAt: timestamp("created_at").defaultNow(),
 });
@@ -448,7 +446,7 @@ export const productOffers = mysqlTable(
   {
     id: int("id").autoincrement().primaryKey(),
 
-    productId: integer("product_id").references(
+    productId: int("product_id").references(
       () => products.id
     ),
 
@@ -460,7 +458,7 @@ export const productOffers = mysqlTable(
       length: 255,
     }),
 
-    quantity: integer("quantity").notNull(),
+    quantity: int("quantity").notNull(),
 
     price: decimal("price", {
       precision: 10,
@@ -484,7 +482,7 @@ export const productOffers = mysqlTable(
 
     isDefault: boolean("is_default").default(false),
 
-    sortOrder: integer("sort_order").default(0),
+    sortOrder: int("sort_order").default(0),
 
     createdAt: timestamp("created_at").defaultNow(),
   }
@@ -518,7 +516,7 @@ export const offers = mysqlTable("offers", {
     length: 255,
   }),
 
-  quantity: integer("quantity")
+  quantity: int("quantity")
     .notNull()
     .default(1),
 
@@ -544,7 +542,7 @@ export const offers = mysqlTable("offers", {
 
   isDefault: boolean("is_default").default(false),
 
-  sortOrder: integer("sort_order").default(0),
+  sortOrder: int("sort_order").default(0),
 
   createdAt: timestamp("created_at").defaultNow(),
 
